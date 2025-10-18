@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanet Time Capsule - Messages Across Space & Time</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="logo-icon">🌌</span>
+                Exoplanet Time Capsule
+            </h1>
+            <p class="tagline">Send messages across the cosmos to distant worlds</p>
+            <p class="built-by">built by wisdom</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Messages Across Space & Time</h2>
+                    <p>Write messages to exoplanets light-years away. Your words will travel through the cosmos, reaching distant worlds when the time is right.</p>
+                    <button class="cta-button" onclick="scrollToExoplanetSelector()">
+                        Start Your Cosmic Journey
+                    </button>
+                </div>
+            </section>
+
+            <!-- Exoplanet Selector -->
+            <section class="exoplanet-selector" id="exoplanet-selector">
+                <h3>Choose Your Destination</h3>
+                <div class="search-container">
+                    <input type="text" id="exoplanet-search" placeholder="Search for exoplanets..." class="search-input">
+                    <button onclick="searchExoplanets()" class="search-button">Search</button>
+                </div>
+                <div class="exoplanet-grid" id="exoplanet-grid">
+                    <!-- Exoplanets will be loaded here -->
+                </div>
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Discovering distant worlds...</p>
+                </div>
+            </section>
+
+            <!-- Message Composer -->
+            <section class="message-composer" id="message-composer" style="display: none;">
+                <div class="selected-exoplanet" id="selected-exoplanet">
+                    <!-- Selected exoplanet info will be displayed here -->
+                </div>
+                
+                <div class="message-form">
+                    <h3>Compose Your Cosmic Message</h3>
+                    <div class="form-group">
+                        <label for="sender-name">Your Name (Optional)</label>
+                        <input type="text" id="sender-name" placeholder="Enter your name or remain anonymous">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message-content">Your Message</label>
+                        <textarea id="message-content" placeholder="Write your message to this distant world... What would you say to an alien civilization? What hopes do you have for humanity? What questions do you have about the universe?" rows="6"></textarea>
+                        <div class="character-count">
+                            <span id="char-count">0</span>/500 characters
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-info" id="delivery-info">
+                        <!-- Delivery time info will be calculated and displayed here -->
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button onclick="sendMessage()" class="send-button">Send to the Cosmos</button>
+                        <button onclick="cancelMessage()" class="cancel-button">Cancel</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Message Gallery -->
+            <section class="message-gallery">
+                <h3>Messages in Transit</h3>
+                <div class="gallery-controls">
+                    <button onclick="filterMessages('all')" class="filter-btn active">All Messages</button>
+                    <button onclick="filterMessages('recent')" class="filter-btn">Recent</button>
+                    <button onclick="filterMessages('delivered')" class="filter-btn">Delivered</button>
+                </div>
+                <div class="messages-container" id="messages-container">
+                    <!-- Messages will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="statistics">
+                <h3>Cosmic Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="total-messages">0</div>
+                        <div class="stat-label">Messages Sent</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="total-exoplanets">0</div>
+                        <div class="stat-label">Exoplanets Messaged</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="total-distance">0</div>
+                        <div class="stat-label">Light-Years Traveled</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="delivered-messages">0</div>
+                        <div class="stat-label">Messages Delivered</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Exoplanet Time Capsule. Powered by NASA Exoplanet Archive API.</p>
+            <p>Data provided by NASA's Exoplanet Archive at Caltech/IPAC</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
